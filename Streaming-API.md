@@ -139,6 +139,6 @@ The `.drain()` method provides the simplest destination, either discarding each 
 new PromiseStream(infiniteSource)
   .map(transformData)
   .forEach(processData)
-  .drain(function (data, index) {console.log('processed data #' + index);});
+  .drain(function (data, index) {console.log('processed entry #' + index);});
 ```
 
