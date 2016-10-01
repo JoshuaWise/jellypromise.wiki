@@ -1,0 +1,2 @@
+- [Promise API documentation](https://github.com/JoshuaWise/better-sqlite3)
+- [Stream API documentation](https://github.com/JoshuaWise/better-sqlite3/wiki/Stream-API)
