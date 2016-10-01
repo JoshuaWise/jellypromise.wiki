@@ -81,7 +81,7 @@ Constructs an array containing all data from the stream. When all data has been 
 
 ### .drain([*callback*]) -> *this*
 
-No PromiseStream can be fulfilled until it has a destination. Some destinations are new streams (such as in [.map()](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([.merge()](#merge---this), [.reduce()](#reducecallback-initialvalue---this)).
+PromiseStreams cannot be fulfilled until they have a destination. Some destinations are new streams (such as in [.map()](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([.merge()](#merge---this), [.reduce()](#reducecallback-initialvalue---this)).
 
 The `.drain()` method provides the simplest destination, either discarding each item or relinquishing them to the supplied callback function.
 
