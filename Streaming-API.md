@@ -57,7 +57,7 @@ Similar to [.map()](#mapconcurrency-callback---promisestream), except the result
 
 ### .filter([*concurrency*], *callback*) -> *PromiseStream*
 
-Similar to [.forEach()](#foreachconcurrency-callback---promisestream), but the items will be filtered out by the provided function (just like `Array#filter`). The function may return both booleans or promises of booleans.
+Similar to [.forEach()](#foreachconcurrency-callback---promisestream), but the items will be filtered out by the provided callback function (just like [`Array#filter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)). Filtering will occur based on the truthiness of the callback's return value (or returned promise of value)
 
 `callback` has the following signature: `function callback(value, index)`
 
