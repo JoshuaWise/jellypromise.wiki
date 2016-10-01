@@ -49,6 +49,14 @@ If a promise is rejected, or if `callback` throws an exception, processing will 
 
 The `index` parameter is the item's *original* index from when it entered the first stream in the pipeline.
 
+```js
+PromiseStream.from(['foo.txt', 'bar.txt'])
+  .map(readFile)
+  .drain(console.log);
+// => "this is bar!"
+// => "this is foo!"
+```
+
 ### .forEach([*concurrency*], *callback*) -> *PromiseStream*
 
 Similar to [.map()](#mapconcurrency-callback---promisestream), except the resulting data will not be changed. If the callback returns a promise, it will still be awaited, but it will not determine the data that is passed on to the destination stream. This method is primarily used for side effects.
@@ -65,6 +73,14 @@ Similar to [.forEach()](#foreachconcurrency-callback---promisestream), but the i
 
 Forwards the stream's data to a new stream that is returned by this method. The new stream will continue to pull data until the given `promise` is fulfilled. If the `promise` is rejected, the returned stream itself will also be rejected with the same error.
 
+```js
+console.log('You only have 5 seconds to type!');
+new PromiseStream(process.stdin)
+  .takeUntil(Promise.resolve().delay(5000))
+  .reduce(combineInput)
+  .then(processInput);
+```
+
 ### .reduce(*callback*, [*initialValue*]) -> *this*
 
 Applies the `callback` function against an accumulator and each piece of data in the stream. This method causes the stream's fulfillment value to be the final result of the reduction. If no `initialValue` is provided and the stream only receives one item, that item will become the fulfillment value without invoking the callback function. If no `initialValue` is provided and the stream receives *no* items, the stream will be fulfilled with `undefined`.
@@ -73,11 +89,43 @@ If the `callback` returns a promise, it will be awaited before processing the ne
 
 `callback` has the following signature: `function callback(previousValue, currentValue)`
 
+```js
+PromiseStream.from(['Johnathan', 'Robert', 'Jennifer'])
+  .map(getNickname)
+  .reduce(function (a, b) {return a + ', ' + b})
+  .log();
+// => "Jen, John, Robert"
+```
+
 By invoking `this.shortcut(value)`, the reduction process will be ended early, the callback will no longer be invoked, and the stream will be fulfilled with `value`.
+
+```js
+PromiseStream.from(['foo', 'bar', 'baz', 'quux'])
+  .reduce(function (result, value) {
+    if (value === 'bar') {
+      return this.shortcut(true);
+    }
+    return false
+  }, false)
+  .log()
+// => true
+```
 
 ### .merge() -> *this*
 
 Constructs an array containing all data from the stream. When all data has been received, the stream will fulfill with that array. The items in the array will be ordered by their *original order* as they were when they entered the first stream in the pipeline.
+
+```js
+PromiseStream.from(['a', 'b', 'c'])
+  .forEach(delayByRandomAmount)
+  .forEach(console.log)
+  .merge()
+  .log();
+// => b 1
+// => c 2
+// => a 0
+// => ["a", "b", "c"]
+```
 
 ### .drain([*callback*]) -> *this*
 
@@ -86,4 +134,12 @@ PromiseStreams cannot be fulfilled until they have a destination. Some destinati
 The `.drain()` method provides the simplest destination, either discarding each item or relinquishing them to the supplied callback function.
 
 `callback` has the following signature: `function callback(value, index)`
+
+
+```js
+new PromiseStream(infiniteSource)
+  .map(transformData)
+  .forEach(processData)
+  .drain(function (data, index) {console.log('processed data #' + index);});
+```
 
