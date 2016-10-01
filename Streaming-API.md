@@ -2,7 +2,7 @@
 
 - [new PromiseStream()](#new-promisestreamsource)
 - [PromiseStream.from()](#static-promisestreamfromiterable---promisestream)
-- [PromiseStream#map()](#mapconcurrency-callback---stream)
+- [PromiseStream#map()](#mapconcurrency-callback---promisestream)
 - [PromiseStream#forEach()](#foreachconcurrency-callback---promisestream)
 - [PromiseStream#filter()](#filterconcurrency-callback---promisestream)
 - [PromiseStream#takeUntil()](#takeuntilpromise---promisestream)
@@ -38,13 +38,13 @@ The `index` parameter is the item's *original* index from when it entered the fi
 
 ### .forEach([*concurrency*], *callback*) -> *PromiseStream*
 
-Similar to [.map()](#mapconcurrency-callback---stream), except the resulting data will not be changed. If the callback returns a promise, it will still be awaited, but it will not determine the data that is passed on to the destination stream. This method is primarily used for side effects.
+Similar to [.map()](#mapconcurrency-callback---promisestream), except the resulting data will not be changed. If the callback returns a promise, it will still be awaited, but it will not determine the data that is passed on to the destination stream. This method is primarily used for side effects.
 
 `callback` has the following signature: `function callback(value, index)`
 
 ### .filter([*concurrency*], *callback*) -> *PromiseStream*
 
-Similar to [.forEach()](#foreachconcurrency-callback---stream), but the items will be filtered out by the provided function (just like `Array#filter`). The function may return both booleans or promises of booleans.
+Similar to [.forEach()](#foreachconcurrency-callback---promisestream), but the items will be filtered out by the provided function (just like `Array#filter`). The function may return both booleans or promises of booleans.
 
 `callback` has the following signature: `function callback(value, index)`
 
@@ -68,7 +68,7 @@ Constructs an array containing all data from the stream. When all data has been 
 
 ### .drain([*callback*]) -> *this*
 
-No PromiseStream can be fulfilled until it has a destination. Some destinations are new streams (such as in [.map()](#mapconcurrency-callback---stream)). Other destinations are single values made available by the stream's fulfillment ([.merge()](#merge---this), [.reduce()](#reducecallback-initialvalue---this)).
+No PromiseStream can be fulfilled until it has a destination. Some destinations are new streams (such as in [.map()](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([.merge()](#merge---this), [.reduce()](#reducecallback-initialvalue---this)).
 
 The `.drain()` method provides the simplest destination, either discarding each item or relinquishing them to the supplied callback function.
 
