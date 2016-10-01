@@ -18,6 +18,19 @@ PromiseStreams inherit from Promise (`jellypromise`). If an error occurs in a st
 
 The `source` used to construct a new `PromiseStream` must be some style of `EventEmitter` with the `.addListener()` and `.removeListener()` methods. The stream will listen for the `data`, `end`, and `error` events. The `data` event is used to push an item into the stream; this can be any type of data (or a promise of the data). The `end` event is used to indicate that no more data will be pushed into the stream. After the `end` event, the stream will continue processing the rest of its current data before fulfilling its promise interface. The `error` event is used to indicate an error. Errors will propagate down the pipeline to all streams that originated from this one.
 
+```js
+var EventEmitter = require('events');
+var Promise = require('jellypromise');
+var PromiseStream = Promise.Stream;
+
+var emitter = new EventEmitter;
+new PromiseStream(emitter);
+
+emitter.emit('data', 'foo')
+emitter.emit('data', 'bar')
+emitter.emit('end')
+```
+
 ### *static* PromiseStream.from(*iterable*) -> *PromiseStream*
 
 Constructs a new stream from an `iterable` object of promises or values (or a mix thereof).
