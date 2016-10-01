@@ -20,8 +20,7 @@ The `source` used to construct a new `PromiseStream` must be some style of `Even
 
 ```js
 var EventEmitter = require('events');
-var Promise = require('jellypromise');
-var PromiseStream = Promise.Stream;
+var PromiseStream = require('jellypromise').Stream;
 
 var source = new EventEmitter;
 new PromiseStream(source);
