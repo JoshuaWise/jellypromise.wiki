@@ -39,7 +39,7 @@ If the stream gets limited by a `concurrency` control, it will not pull items fr
 
 ### .map([*concurrency*], *callback*) -> *PromiseStream*
 
-Transforms the stream's data through the provided `callback` function, and passes the resulting data to a new stream. If the function returns a promise, its value will be awaited before being passed on to the destination stream (which is returned by this method).
+Transforms the stream's data through the provided `callback` function, and passes the resulting data to a new stream. If the callback returns a promise, its value will be awaited before being passed on to the destination stream (which is returned by this method).
 
 If a `concurrency` number is provided, only that many items will be processed at a time. The default is `Infinity`.
 
