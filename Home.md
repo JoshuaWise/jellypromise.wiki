@@ -1,2 +1,2 @@
 - [Promise API documentation](https://github.com/JoshuaWise/jellypromise#api)
-- [Stream API documentation](https://github.com/JoshuaWise/jellypromise/wiki/Stream-API)
+- [Streaming API documentation](https://github.com/JoshuaWise/jellypromise/wiki/Stream-API)
