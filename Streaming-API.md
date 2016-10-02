@@ -99,14 +99,16 @@ PromiseStream.from(['Johnathan', 'Robert', 'Jennifer'])
 By invoking `shortcut(value)`, the reduction process will be ended early, the callback will no longer be invoked, and the stream will be fulfilled with `value`.
 
 ```js
-PromiseStream.from(['foo', 'bar', 'baz', 'quux'])
-  .reduce(function (result, value, shortcut) {
-    if (value === 'bar') {
-      return shortcut(true);
-    }
+var stream = PromiseStream.from(['foo', 'bar', 'baz', 'quux'])
+
+function hasBar(stream) {
+  return stream.reduce(function (x, value, shortcut) {
+    if (value === 'bar') {return shortcut(true)}
     return false
   }, false)
-  .log()
+}
+
+hasBar(stream).log()
 // => true
 ```
 
