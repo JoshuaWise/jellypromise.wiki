@@ -12,7 +12,7 @@
 
 PromiseStreams are used to handle an aggregate of values (or promises of values) concurrently. Unlike many styles of streams, PromiseStream does not maintain the same sequence of items as they were supplied. It will output the items as soon as they are resolved.
 
-PromiseStreams inherit from Promise (`jellypromise`). If an error occurs in a stream, the stream will be rejected, along with all streams that originate from it. If no error occurs, the stream will be fulfilled with `undefined` when all of its items have been passed on. However, some methods are available to change the fulfillment value of a stream ([.merge()](#merge---this), [.reduce()](#reducecallback-initialvalue---this)).
+PromiseStreams inherit from Promise (`jellypromise`). If an error occurs in a stream, the stream will be rejected, along with all streams that originate from it. If no error occurs, the stream will be fulfilled with `undefined` when all of its items have been passed on. However, some methods are available to change the fulfillment value of a stream ([`.merge()`](#merge---this), [`.reduce()`](#reducecallback-initialvalue---this)).
 
 ### new PromiseStream(*source*)
 
@@ -58,13 +58,13 @@ PromiseStream.from(['foo.txt', 'bar.txt'])
 
 ### .forEach([*concurrency*], *callback*) -> *PromiseStream*
 
-Similar to [.map()](#mapconcurrency-callback---promisestream), except the resulting data will not be changed. If the callback returns a promise, it will still be awaited, but it will not determine the data that is passed on to the destination stream. This method is primarily used for side effects.
+Similar to [`.map()`](#mapconcurrency-callback---promisestream), except the resulting data will not be changed. If the callback returns a promise, it will still be awaited, but it will not determine the data that is passed on to the destination stream. This method is primarily used for side effects.
 
 `callback` has the following signature: `function callback(value, index)`
 
 ### .filter([*concurrency*], *callback*) -> *PromiseStream*
 
-Similar to [.forEach()](#foreachconcurrency-callback---promisestream), but the items will be filtered out by the provided callback function (just like [`Array#filter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)). Filtering will occur based on the truthiness of the callback's return value. If the callback returns a promise, its value will be awaited before being used in the filtering process.
+Similar to [`.forEach()`](#foreachconcurrency-callback---promisestream), but the items will be filtered out by the provided callback function (just like [`Array#filter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)). Filtering will occur based on the truthiness of the callback's return value. If the callback returns a promise, its value will be awaited before being used in the filtering process.
 
 `callback` has the following signature: `function callback(value, index)`
 
@@ -128,7 +128,7 @@ PromiseStream.from(['a', 'b', 'c'])
 
 ### .drain([*callback*]) -> *this*
 
-PromiseStreams cannot be fulfilled until they have a destination. Some destinations are new streams (such as in [.map()](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([.merge()](#merge---this), [.reduce()](#reducecallback-initialvalue---this)).
+PromiseStreams cannot be fulfilled until they have a destination. Some destinations are new streams (such as in [`.map()`](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([`.merge()`](#merge---this), [`.reduce()`](#reducecallback-initialvalue---this)).
 
 The `.drain()` method provides the simplest destination, either discarding each item or relinquishing them to the supplied callback function.
 
