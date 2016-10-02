@@ -30,13 +30,13 @@ source.emit('data', 'bar')
 source.emit('end')
 ```
 
-### *static* PromiseStream.from(*iterable*) -> *PromiseStream*
+### *static* PromiseStream.from(*iterable*) -> *promiseStream*
 
 Constructs a new stream from an `iterable` object of promises or values (or a mix thereof).
 
 If the stream gets limited by a `concurrency` control, it will not pull items from the iterable until it's able to process them. This is significant because if the iterable contains rejected promises, they'll log `Unhandled rejections` unless you invoke `.catchLater()` on them.
 
-### .map([*concurrency*], *callback*) -> *PromiseStream*
+### .map([*concurrency*], *callback*) -> *promiseStream*
 
 Transforms the stream's data through the provided `callback` function, and passes the resulting data to a new stream. If the callback returns a promise, its value will be awaited before being passed on to the destination stream (which is returned by this method).
 
@@ -56,19 +56,19 @@ PromiseStream.from(['foo.txt', 'bar.txt'])
 // => "this is foo!"
 ```
 
-### .forEach([*concurrency*], *callback*) -> *PromiseStream*
+### .forEach([*concurrency*], *callback*) -> *promiseStream*
 
 Similar to [`.map()`](#mapconcurrency-callback---promisestream), except the resulting data will not be changed. If the callback returns a promise, it will still be awaited, but it will not determine the data that is passed on to the destination stream. This method is primarily used for side effects.
 
 `callback` has the following signature: `function callback(value, index)`
 
-### .filter([*concurrency*], *callback*) -> *PromiseStream*
+### .filter([*concurrency*], *callback*) -> *promiseStream*
 
 Similar to [`.forEach()`](#foreachconcurrency-callback---promisestream), but the items will be filtered out by the provided callback function (just like [`Array#filter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter)). Filtering will occur based on the truthiness of the callback's return value. If the callback returns a promise, its value will be awaited before being used in the filtering process.
 
 `callback` has the following signature: `function callback(value, index)`
 
-### .takeUntil(*promise*) -> *PromiseStream*
+### .takeUntil(*promise*) -> *promiseStream*
 
 Forwards the stream's data to a new stream that is returned by this method. The new stream will continue to pull data until the given `promise` is fulfilled. If the `promise` is rejected, the returned stream itself will also be rejected with the same error.
 
@@ -86,7 +86,7 @@ Applies the `callback` function against an accumulator and each piece of data in
 
 If the `callback` returns a promise, it will be awaited before processing the next piece of data against the accumulator. Keep in mind that the `callback` function will receive the data in the order that stream receives it.
 
-`callback` has the following signature: `function callback(previousValue, currentValue)`
+`callback` has the following signature: `function callback(previousValue, currentValue, shortcut)`
 
 ```js
 PromiseStream.from(['Johnathan', 'Robert', 'Jennifer'])
@@ -96,13 +96,13 @@ PromiseStream.from(['Johnathan', 'Robert', 'Jennifer'])
 // => "Jen, John, Robert"
 ```
 
-By invoking `this.shortcut(value)`, the reduction process will be ended early, the callback will no longer be invoked, and the stream will be fulfilled with `value`.
+By invoking `shortcut(value)`, the reduction process will be ended early, the callback will no longer be invoked, and the stream will be fulfilled with `value`.
 
 ```js
 PromiseStream.from(['foo', 'bar', 'baz', 'quux'])
-  .reduce(function (result, value) {
+  .reduce(function (result, value, shortcut) {
     if (value === 'bar') {
-      return this.shortcut(true);
+      return shortcut(true);
     }
     return false
   }, false)
