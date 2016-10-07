@@ -80,7 +80,7 @@ new PromiseStream(process.stdin)
   .then(processInput);
 ```
 
-It's important to note that after the given promise is fulfilled and the stream stops, any rejected promises pushed into to stream will be ignored.
+It's important to note that after the given promise is fulfilled and the stream stops, any rejected promises pushed into the stream will be ignored.
 
 ### .reduce(*callback*, [*initialValue*]) -> *this*
 
