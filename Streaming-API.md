@@ -80,6 +80,8 @@ new PromiseStream(process.stdin)
   .then(processInput);
 ```
 
+It's important to note that after the given promise is fulfilled and the stream stops, any rejected promises pushed into to stream will be ignored.
+
 ### .reduce(*callback*, [*initialValue*]) -> *this*
 
 Applies the `callback` function against an accumulator and each piece of data in the stream. This method causes the stream's fulfillment value to be the final result of the reduction. If no `initialValue` is provided and the stream only receives one item, that item will become the fulfillment value without invoking the callback function. If no `initialValue` is provided and the stream receives *no* items, the stream will be fulfilled with `undefined`.
@@ -111,6 +113,8 @@ function hasBar(stream) {
 hasBar(stream).log()
 // => true
 ```
+
+It's important to note that after using `shortcut()` to stop the stream, any rejected promises pushed into to stream will be ignored.
 
 ### .merge() -> *this*
 
