@@ -86,7 +86,7 @@ It's important to note that after the given promise is fulfilled and the stream 
 
 Applies the `callback` function against an accumulator and each piece of data in the stream. This method causes the stream's fulfillment value to be the final result of the reduction. If no `initialValue` is provided and the stream only receives one item, that item will become the fulfillment value without invoking the callback function. If no `initialValue` is provided and the stream receives *no* items, the stream will be fulfilled with `undefined`.
 
-If the `callback` returns a promise, it will be awaited before processing the next piece of data against the accumulator. Keep in mind that the `callback` function will receive the data in the order that stream receives it.
+If the `initialValue` is a promise, its value will be awaited before starting the reduction process. If the `callback` returns a promise, it will be awaited before processing the next piece of data against the accumulator. Keep in mind that the `callback` function will receive the data in the order that stream receives it.
 
 `callback` has the signature: `function callback(previousValue, currentValue, shortcut)`
 
