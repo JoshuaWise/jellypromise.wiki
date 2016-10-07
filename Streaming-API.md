@@ -96,7 +96,7 @@ PromiseStream.from(['Johnathan', 'Robert', 'Jennifer'])
 // => "Jen, John, Robert"
 ```
 
-By invoking `shortcut(value)`, the reduction process will be ended early, the callback will no longer be invoked, and the stream will be fulfilled with `value`.
+By invoking `shortcut(value)`, the reduction process will be ended early, the callback will no longer be invoked, and the stream will be fulfilled with `value`. If `value` is a promise, its value will be awaited before fulfilling the stream.
 
 ```js
 var stream = PromiseStream.from(['foo', 'bar', 'baz', 'quux'])
