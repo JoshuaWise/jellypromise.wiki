@@ -91,11 +91,11 @@ If the `initialValue` is a promise, its value will be awaited before starting th
 `callback` has the signature: `function callback(previousValue, currentValue, shortcut)`
 
 ```js
-PromiseStream.from(['Johnathan', 'Robert', 'Jennifer'])
+PromiseStream.from(['Jonathan', 'Robert', 'Jennifer'])
   .map(getNickname)
   .reduce(function (a, b) {return a + ', ' + b})
   .log();
-// => "Jen, John, Robert"
+// => "Jen, John, Rob"
 ```
 
 By invoking `shortcut(value)`, the reduction process will be ended early, the callback will no longer be invoked, and the stream will be fulfilled with `value`. If `value` is a promise, its value will be awaited before fulfilling the stream.
