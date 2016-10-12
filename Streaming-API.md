@@ -58,7 +58,7 @@ PromiseStream.from(['foo.txt', 'bar.txt'])
 
 ### .forEach([*concurrency*], *callback*) -> *promiseStream*
 
-Similar to [`.map()`](#mapconcurrency-callback---promisestream), except the resulting data will not be changed. If the callback returns a promise, it will still be awaited, but it will not determine the data that is passed on to the destination stream. This method is primarily used for side effects.
+Similar to [`.map()`](#mapconcurrency-callback---promisestream), except the stream's data will not be changed. If the callback returns a promise, it will still be awaited, but it will not determine the data that is passed on to the destination stream. This method is primarily used for side effects.
 
 `callback` has the following signature: `function callback(value, index)`
 
