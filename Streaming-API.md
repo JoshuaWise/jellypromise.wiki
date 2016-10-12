@@ -70,7 +70,7 @@ Similar to [`.forEach()`](#foreachconcurrency-callback---promisestream), but the
 
 ### .takeUntil(*promise*) -> *promiseStream*
 
-Forwards the stream's data to a new stream that is returned by this method. The new stream will continue to pull data until the given `promise` is fulfilled. If the `promise` is rejected, the returned stream itself will also be rejected with the same error.
+Forwards the stream's data to a new stream that is returned by this method. The new stream will continue to pull data until the given `promise` is fulfilled. If the `promise` is rejected, the stream itself will also be rejected with the same error.
 
 ```js
 console.log('You only have 5 seconds to type!');
