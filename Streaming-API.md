@@ -114,7 +114,7 @@ hasBar(stream).log()
 // => true
 ```
 
-It's important to note that after using `shortcut()` to stop the stream, any rejected promises pushed into to stream will be ignored.
+It's important to note that after using `shortcut()` to stop the stream, any rejected promises pushed into the stream will be ignored.
 
 ### .merge() -> *this*
 
