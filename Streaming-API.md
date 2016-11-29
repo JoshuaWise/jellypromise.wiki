@@ -25,9 +25,9 @@ var PromiseStream = require('jellypromise').Stream;
 var source = new EventEmitter;
 new PromiseStream(source);
 
-source.emit('data', 'foo')
-source.emit('data', 'bar')
-source.emit('end')
+source.emit('data', 'foo');
+source.emit('data', 'bar');
+source.emit('end');
 ```
 
 ### *static* PromiseStream.from(*iterable*) -> *promiseStream*
