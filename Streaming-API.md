@@ -157,7 +157,7 @@ new PromiseStream(infiniteSource)
   .drain(function (data, index) {console.log('processed entry #' + index);});
 ```
 
-You can use `EventEmitter` sinks to effectively "tee" a stream into two streams.
+You can use event emitters to effectively "tee" a stream into two streams.
 
 ```js
 var sink = new EventEmitter;
