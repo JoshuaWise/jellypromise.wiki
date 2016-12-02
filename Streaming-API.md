@@ -138,24 +138,22 @@ PromiseStreams cannot be fulfilled until they have a destination. Some destinati
 
 The `.drain()` method provides the simplest destination, either discarding each item or relinquishing them to the given `sink`.
 
-A `sink` can either be a callback function or some style of `EventEmitter` with the `.emit()` method.
-
-If a callback is provided, it has the following signature: `function callback(value, index)`
-
-If an event emitter is provided, it will receive `data` events, as well as the `end` or `error` event depending on whether the stream becomes fulfilled or rejected.
-
 ```js
 new PromiseStream(infiniteSource)
   .forEach(processData)
   .drain();
 ```
 
+If a callback is provided, it has the following signature: `function callback(value, index)`
+
 ```js
 new PromiseStream(infiniteSource)
   .map(transformData)
   .forEach(processData)
-  .drain(function (data, index) {console.log('processed entry #' + index);});
+  .drain(function (value, index) {console.log('processed entry #' + index);});
 ```
+
+If an event emitter is provided, it will receive `data` events, as well as the `end` or `error` event depending on whether the stream becomes fulfilled or rejected.
 
 You can use event emitters to effectively "tee" a stream into two streams.
 
