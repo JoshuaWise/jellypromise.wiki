@@ -8,7 +8,7 @@
 - [PromiseStream#takeUntil()](#takeuntilpromise---promisestream)
 - [PromiseStream#reduce()](#reducecallback-initialvalue---this)
 - [PromiseStream#merge()](#merge---this)
-- [PromiseStream#drain()](#draincallback---this)
+- [PromiseStream#drain()](#drainsink---this)
 
 PromiseStreams are used to handle an aggregate of values (or promises of values) concurrently. Unlike many styles of streams, PromiseStream does not maintain the same sequence of items as they were supplied. It will output the items as soon as they are resolved.
 
@@ -132,14 +132,23 @@ PromiseStream.from(['a', 'b', 'c'])
 // => ["a", "b", "c"]
 ```
 
-### .drain([*callback*]) -> *this*
+### .drain([*sink*]) -> *this*
 
-PromiseStreams cannot be fulfilled until they have a destination. Some destinations are new streams (such as in [`.map()`](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([`.merge()`](#merge---this), [`.reduce()`](#reducecallback-initialvalue---this)).
+> PromiseStreams cannot be fulfilled until they have a destination. Some destinations are new streams (such as in [`.map()`](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([`.merge()`](#merge---this), [`.reduce()`](#reducecallback-initialvalue---this)).
 
-The `.drain()` method provides the simplest destination, either discarding each item or relinquishing them to the supplied callback function.
+The `.drain()` method provides the simplest destination, either discarding each item or relinquishing them to the supplied `sink`.
 
-`callback` has the following signature: `function callback(value, index)`
+A `sink` can either be a callback function or some style of `EventEmitter` with the `.emit()` method.
 
+If a callback is provided, it has the following signature: `function callback(value, index)`
+
+If an event emitter is provided, it will receive `data` events, as well as the `end` or `error` event depending on whether the stream becomes fulfilled or rejected.
+
+```js
+new PromiseStream(infiniteSource)
+  .forEach(processData)
+  .drain();
+```
 
 ```js
 new PromiseStream(infiniteSource)
@@ -148,3 +157,20 @@ new PromiseStream(infiniteSource)
   .drain(function (data, index) {console.log('processed entry #' + index);});
 ```
 
+You can use `EventEmitter` sinks to effectively "tee" a stream into two streams.
+
+```js
+var sink = new EventEmitter;
+var sourceStream = getStream().drain(sink);
+var destination1 = new PromiseStream(sink);
+var destination2 = new PromiseStream(sink);
+```
+
+You can also feed multiple streams into a single stream.
+
+```js
+var sink = new EventEmitter;
+var source1 = getStream().drain(sink);
+var source2 = getStream().drain(sink);
+var destination = new PromiseStream(sink);
+```
