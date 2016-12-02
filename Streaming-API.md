@@ -165,12 +165,3 @@ var sourceStream = getStream().drain(sink);
 var destination1 = new PromiseStream(sink);
 var destination2 = new PromiseStream(sink);
 ```
-
-You can also feed multiple streams into a single stream.
-
-```js
-var sink = new EventEmitter;
-var source1 = getStream().drain(sink);
-var source2 = getStream().drain(sink);
-var destination = new PromiseStream(sink);
-```
