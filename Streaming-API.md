@@ -134,7 +134,7 @@ PromiseStream.from(['a', 'b', 'c'])
 
 ### .drain([*sink*]) -> *this*
 
-> PromiseStreams cannot be fulfilled until they have a destination. Some destinations are new streams (such as in [`.map()`](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([`.merge()`](#merge---this), [`.reduce()`](#reducecallback-initialvalue---this)).
+PromiseStreams cannot be fulfilled until they have a destination. Some destinations are new streams (such as in [`.map()`](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([`.merge()`](#merge---this), [`.reduce()`](#reducecallback-initialvalue---this)).
 
 The `.drain()` method provides the simplest destination, either discarding each item or relinquishing them to the supplied `sink`.
 
