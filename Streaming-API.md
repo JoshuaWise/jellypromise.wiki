@@ -153,6 +153,8 @@ new PromiseStream(infiniteSource)
   .drain(function (value, index) {console.log('processed entry #' + index);});
 ```
 
+A `sink` can also be an `EventEmitter` (or any similar object with an `.emit()` method).
+
 If an event emitter is provided, it will receive `data` events, as well as the `end` or `error` event depending on whether the stream becomes fulfilled or rejected.
 
 You can use event emitters to effectively "tee" a stream into two streams.
