@@ -88,7 +88,7 @@ Applies the `callback` function against an accumulator and each piece of data in
 
 If the `initialValue` is a promise, its value will be awaited before starting the reduction process. If the `callback` returns a promise, it will be awaited before processing the next piece of data against the accumulator. Keep in mind that the `callback` function will receive the data in the order that stream receives it.
 
-`callback` has the signature: `function callback(previousValue, currentValue, shortcut)`
+`callback` has the signature: `function callback(accumulator, value, shortcut)`
 
 ```js
 PromiseStream.from(['Jonathan', 'Robert', 'Jennifer'])
