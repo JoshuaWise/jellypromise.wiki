@@ -5,10 +5,10 @@
 - [PromiseStream#map()](#mapconcurrency-callback---promisestream)
 - [PromiseStream#forEach()](#foreachconcurrency-callback---promisestream)
 - [PromiseStream#filter()](#filterconcurrency-callback---promisestream)
-- [PromiseStream#takeUntil()](#takeuntilpromise---promisestream)
+- [PromiseStream#takeUntil()](#takeuntilconcurrency-promise---promisestream)
 - [PromiseStream#reduce()](#reducecallback-initialvalue---this)
 - [PromiseStream#merge()](#merge---this)
-- [PromiseStream#drain()](#drainsink---this)
+- [PromiseStream#drain()](#drainconcurrency-sink---this)
 
 PromiseStreams are used to handle an aggregate of values (or promises of values) concurrently. Unlike many styles of streams, PromiseStream does not maintain the same sequence of items as they were supplied. It will output the items as soon as they are resolved.
 
@@ -68,7 +68,7 @@ Similar to [`.forEach()`](#foreachconcurrency-callback---promisestream), but the
 
 `callback` has the following signature: `function callback(value, index)`
 
-### .takeUntil(*promise*) -> *promiseStream*
+### .takeUntil([*concurrency*], *promise*) -> *promiseStream*
 
 Forwards the stream's data to a new stream that is returned by this method. The new stream will continue to pull data until the given `promise` is fulfilled. If the `promise` is rejected, the stream itself will also be rejected with the same error.
 
@@ -88,7 +88,7 @@ Applies the `callback` function against an accumulator and each piece of data in
 
 If the `initialValue` is a promise, its value will be awaited before starting the reduction process. If the `callback` returns a promise, it will be awaited before processing the next piece of data against the accumulator. Keep in mind that the `callback` function will receive the data in the order that stream receives it.
 
-`callback` has the signature: `function callback(accumulator, value, shortcut)`
+`callback` has the signature: `function callback(accumulator, value, index, shortcut)`
 
 ```js
 PromiseStream.from(['Jonathan', 'Robert', 'Jennifer'])
@@ -104,7 +104,7 @@ By invoking `shortcut(value)`, the reduction process will be ended early, the ca
 var stream = PromiseStream.from(['foo', 'bar', 'baz', 'quux'])
 
 function hasBar(stream) {
-  return stream.reduce(function (x, value, shortcut) {
+  return stream.reduce(function (x, value, i, shortcut) {
     if (value === 'bar') {return shortcut(true)}
     return false
   }, false)
@@ -132,7 +132,7 @@ PromiseStream.from(['a', 'b', 'c'])
 // => ["a", "b", "c"]
 ```
 
-### .drain([*sink*]) -> *this*
+### .drain([[*concurrency*], *sink*]) -> *this*
 
 PromiseStreams cannot be fulfilled until they have a destination. Some destinations are new streams (such as in [`.map()`](#mapconcurrency-callback---promisestream)). Other destinations are single values made available by the stream's fulfillment ([`.merge()`](#merge---this), [`.reduce()`](#reducecallback-initialvalue---this)).
 
