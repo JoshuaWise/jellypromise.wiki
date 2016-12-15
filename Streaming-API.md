@@ -9,7 +9,7 @@
 - [PromiseStream#reduce()](#reducecallback-initialvalue---this)
 - [PromiseStream#merge()](#merge---this)
 - [PromiseStream#drain()](#drainconcurrency-sink---this)
-- [Ordered PromiseStreams](#ordered-promisestreams)
+- [Ordered Streams](#ordered-streams)
 
 PromiseStreams are used to handle an aggregate of values (or promises of values) concurrently. Unlike many styles of streams, PromiseStream does not maintain the same sequence of items as they were supplied. It will output the items as soon as they are resolved.
 
@@ -167,6 +167,17 @@ var destination1 = new PromiseStream(sink);
 var destination2 = new PromiseStream(sink);
 ```
 
-## Ordered PromiseStreams
+## Ordered Streams
 
-TODO
+If you need a pipeline of streams to process their data *in order*, just set the `concurrency` control for each stream to `1`.
+
+```js
+new PromiseStream(source)
+  .takeUntil(1, someEvent)
+  .filter(1, sanitizeData)
+  .map(1, processData)
+  .forEach(1, saveData)
+  .drain(1, console.log);
+```
+
+Some PromiseStream methods don't have concurrency control ([`.merge()`](#merge---this), [`.reduce()`](#reducecallback-initialvalue---this)). But don't worry, these methods will maintain order automatically.
