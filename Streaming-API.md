@@ -169,7 +169,7 @@ var destination2 = new PromiseStream(sink);
 
 ## Ordered Streams
 
-If you need a pipeline of streams to process their data *in order*, just set the `concurrency` control for each stream to `1`.
+If you need a pipeline of streams to process their data *in order*, just set the `concurrency` control on each stream to `1`.
 
 ```js
 new PromiseStream(source)
