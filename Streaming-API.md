@@ -9,7 +9,7 @@
 - [PromiseStream#reduce()](#reducecallback-initialvalue---this)
 - [PromiseStream#merge()](#merge---this)
 - [PromiseStream#drain()](#drainconcurrency-sink---this)
-- [Ordered PromiseStreams](#orderedpromisestreams)
+- [Ordered PromiseStreams](#ordered-promisestreams)
 
 PromiseStreams are used to handle an aggregate of values (or promises of values) concurrently. Unlike many styles of streams, PromiseStream does not maintain the same sequence of items as they were supplied. It will output the items as soon as they are resolved.
 
